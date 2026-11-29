@@ -1,0 +1,54 @@
+---
+layout: default
+title: Mes images
+description: Les images en ligne pour les articles de l'appli, avec leur adresse à copier.
+permalink: /images/
+noindex: true
+---
+<header class="home-head">
+  <h1>Mes images</h1>
+  <p>Les images en ligne pour les articles de l'appli. Touchez « Copier l'adresse » puis collez-la dans l'appli.</p>
+</header>
+
+{% assign files = site.static_files | sort: "path" %}
+{% assign current = "" %}
+{% for f in files %}
+  {% assign ext = f.extname | downcase %}
+  {% unless ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".gif" or ext == ".webp" %}{% continue %}{% endunless %}
+  {% assign parts = f.path | split: "/" %}
+  {% if parts[1] != "assets" %}{% continue %}{% endif %}
+  {% if parts[2] == "articles" %}
+    {% assign folder = parts[3] %}
+  {% elsif parts[2] == "img" %}
+    {% assign folder = "vignettes des vidéos" %}
+  {% else %}
+    {% continue %}
+  {% endif %}
+  {% if folder != current %}
+    {% unless current == "" %}</ul>{% endunless %}
+    <h2 class="img-folder">{{ folder | replace: "-", " " | capitalize }}</h2>
+    <ul class="img-grid">
+    {% assign current = folder %}
+  {% endif %}
+  {% assign url = f.path | absolute_url %}
+  <li class="img-item">
+    <a href="{{ f.path | relative_url }}" target="_blank"><img src="{{ f.path | relative_url }}" alt="{{ f.name }}" loading="lazy"></a>
+    <span class="img-name">{{ f.name }}</span>
+    <code class="img-url">{{ url }}</code>
+    <button type="button" class="img-copy" data-url="{{ url }}">Copier l'adresse</button>
+  </li>
+{% endfor %}
+{% unless current == "" %}</ul>{% endunless %}
+
+<script>
+document.addEventListener("click", function (e) {
+  var b = e.target.closest(".img-copy");
+  if (!b) return;
+  var done = function () { var t = b.textContent; b.textContent = "Copiée ✓"; setTimeout(function () { b.textContent = t; }, 1500); };
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(b.dataset.url).then(done, function () { window.prompt("Adresse :", b.dataset.url); });
+  } else {
+    window.prompt("Adresse :", b.dataset.url);
+  }
+});
+</script>

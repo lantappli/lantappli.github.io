@@ -107,3 +107,13 @@ h1 {
 }
 .footer a, .page a { color: var(--accent); }
 .page h2 { font-size: 1.2rem; margin: 28px 0 8px; }
+
+/* Page « Mes images » */
+.img-folder { font-size: 1.15rem; color: var(--accent-2); margin: 28px 0 10px; }
+.img-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.img-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.img-item img { width: 100%; aspect-ratio: 1; object-fit: contain; background: var(--bg); border-radius: 8px; }
+.img-name { font-weight: 600; font-size: .95rem; overflow-wrap: anywhere; }
+.img-url { font-size: .75rem; color: var(--muted); overflow-wrap: anywhere; }
+.img-copy { margin-top: auto; padding: 8px 10px; border: 0; border-radius: 999px; background: var(--accent); color: #fff; font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; }
+.img-copy:hover { filter: brightness(1.08); }
