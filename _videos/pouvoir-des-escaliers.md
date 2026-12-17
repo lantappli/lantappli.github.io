@@ -11,7 +11,3 @@ poster_has_button: true
 vertical: true
 order: 4
 ---
-
-Prendre l'escalier plutôt que l'ascenseur, c'est une façon toute simple de bouger dans la journée. Pour le cœur, le souffle, les muscles : chaque marche compte, à votre rythme, en commençant par un étage.
-
-Les chiffres présentés viennent d'études scientifiques. Ils montrent des associations observées, sans preuve de cause à effet.
