@@ -8,6 +8,7 @@ poster: /assets/img/monoxyde-de-carbone.jpg
 poster_width: 1280
 poster_height: 720
 poster_has_button: true
+vertical: true
 order: 3
 ---
 

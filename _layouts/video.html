@@ -6,7 +6,7 @@ layout: default
   <h1>{{ page.heading | default: page.title }}</h1>
 
   {% if page.youtube_id and page.youtube_id != "" %}
-  <button type="button" class="player" data-youtube="{{ page.youtube_id }}" aria-label="Lire la vidéo : {{ page.title }}">
+  <button type="button" class="player" data-youtube="{{ page.youtube_id }}"{% if page.vertical %} data-vertical="1"{% endif %} aria-label="Lire la vidéo : {{ page.title }}">
     <img src="{{ page.poster | relative_url }}" alt="" width="{{ page.poster_width }}" height="{{ page.poster_height }}">
     {% unless page.poster_has_button %}<span class="play" aria-hidden="true"></span>{% endunless %}
   </button>

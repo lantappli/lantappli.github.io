@@ -19,6 +19,7 @@ poster: /assets/img/mon-image.jpg
 poster_width: 1280
 poster_height: 720
 poster_has_button: false         # true si l'image contient déjà un bouton « lecture »
+vertical: true                   # optionnel : vidéo verticale (lecteur au format 9:16)
 order: 2                         # ordre sur la page d'accueil
 ---
 Texte de la page en Markdown.
